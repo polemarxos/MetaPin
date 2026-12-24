@@ -290,19 +290,31 @@ Public Class MainForm
         MyBase.Dispose(disposing)
     End Sub
 
-    Protected Overrides Async Sub OnShown(e As EventArgs)
+    Protected Overrides Sub OnShown(e As EventArgs)
         MyBase.OnShown(e)
         _grid.Focus()
         If Program.SelfTest IsNot Nothing Then Return
         Updater.RemoveOld()
-        If Not _settings.CheckUpdates OrElse Rebuilt Then Return
+        If _settings.CheckUpdates AndAlso Not Rebuilt Then CheckForUpdate(False)
+    End Sub
+
+    ''' <summary>Offers a newer version. When the user asked, also says that there is none.</summary>
+    Private Async Sub CheckForUpdate(asked As Boolean)
         Dim info As UpdateInfo = Nothing
+        If asked Then _status.Say(Lang.T("Έλεγχος για νέα έκδοση…", "Looking for a new version…"))
         Try
             info = Await Updater.CheckAsync()
         Catch ex As Exception
-            Log.Write("Update check: " & ex.Message)       ' no connection is not worth a message
+            Log.Write("Update check: " & ex.Message)       ' at start, no connection is not worth a message
+            If asked AndAlso Not IsDisposed Then _status.Say(Lang.T("Δεν έγινε έλεγχος (θέλει ίντερνετ)", "Couldn't check (internet needed)"))
+            Return
         End Try
-        If info Is Nothing OrElse IsDisposed OrElse Not Visible Then Return
+        If IsDisposed OrElse Not Visible Then Return
+        If info Is Nothing Then
+            If asked Then _status.Say(Lang.T("Έχεις την τελευταία έκδοση: ", "You have the latest version: ") & Updater.Current().ToString(3))
+            Return
+        End If
+        If asked Then _status.Say("")
         If Not MsgDialog.Ask(Me, Lang.T("Νέα έκδοση ", "New version ") & info.Version.ToString(3), If(info.Notes <> "", info.Notes, Lang.T("Διορθώσεις και βελτιώσεις.", "Fixes and improvements.")), Lang.T("Ενημέρωση", "Update")) Then Return
         If _busy Then Return
         SetBusy(True)
@@ -925,10 +937,13 @@ Public Class MainForm
 
     Private Sub OpenSettings()
         Using d As New SettingsDialog(_settings, _history)
-            If d.ShowDialog(Me) <> DialogResult.OK Then Return
+            Dim answer = d.ShowDialog(Me)
+            If answer <> DialogResult.OK AndAlso answer <> DialogResult.Retry Then Return
             If d.Store() Then
                 Rebuild = True
                 Close()
+            ElseIf answer = DialogResult.Retry Then
+                CheckForUpdate(True)
             End If
         End Using
     End Sub

@@ -26,6 +26,15 @@ Public Module Program
             Return Tester.Run(args(i + 1), args(i + 2))
         End If
 
+        ' the automatic test of the self-update: takes the newest release without asking
+        If args.Contains("--update-now") Then
+            Dim info = Threading.Tasks.Task.Run(Function() Updater.CheckAsync()).GetAwaiter().GetResult()
+            If info Is Nothing Then Return 4
+            Threading.Tasks.Task.Run(Function() Updater.DownloadAsync(info)).GetAwaiter().GetResult()
+            Updater.Finish()
+            Return 0
+        End If
+
         Dim settings = AppSettings.Load()
         Dim files = args.Where(Function(a) Not a.StartsWith("--")).ToArray()
         ' one window per folder: two copies would write over each other's history

@@ -654,7 +654,7 @@ Public Class SettingsDialog
     Private ReadOnly _lang, _theme, _backup, _max, _days, _alt, _news As New Choice
 
     Public Sub New(s As AppSettings, history As History)
-        MyBase.New(Lang.T("Ρυθμίσεις", "Settings"), 520, 556)
+        MyBase.New(Lang.T("Ρυθμίσεις", "Settings"), 520, 570)
         _s = s
         Dim y = 20
         Dim row = Sub(name As String, c As Choice, value As String, options As (String, String)())
@@ -688,10 +688,14 @@ Public Class SettingsDialog
                                   show()
                               End Sub
         Body.Controls.Add(del)
-        y += 52
-        AddLabel("MetaPin " & GetType(SettingsDialog).Assembly.GetName().Version.ToString(3) & vbLf &
-                 Lang.T("Χάρτες © OpenStreetMap, OpenTopoMap, Esri. Αναζήτηση: Nominatim. Υψόμετρο: Open-Meteo. Μεταδεδομένα: ExifTool του Phil Harvey.",
-                        "Maps © OpenStreetMap, OpenTopoMap, Esri. Search: Nominatim. Altitude: Open-Meteo. Metadata: ExifTool by Phil Harvey."), 24, y, 472, 66, True, 8.5F)
+        y += 46
+        AddLabel("MetaPin " & GetType(SettingsDialog).Assembly.GetName().Version.ToString(3), 24, y + 8, 200, 24, False, 9.5F, True)
+        Dim check As New Btn(Lang.T("Έλεγχος τώρα", "Check now"), "export") With {.DialogResult = DialogResult.Retry}
+        check.Location = New Point(Dip(496) - check.Width, Dip(y))
+        Body.Controls.Add(check)
+        y += 44
+        AddLabel(Lang.T("Χάρτες © OpenStreetMap, OpenTopoMap, Esri. Αναζήτηση: Nominatim. Υψόμετρο: Open-Meteo. Μεταδεδομένα: ExifTool του Phil Harvey.",
+                        "Maps © OpenStreetMap, OpenTopoMap, Esri. Search: Nominatim. Altitude: Open-Meteo. Metadata: ExifTool by Phil Harvey."), 24, y, 472, 50, True, 8.5F)
         AddButton(Lang.T("Άκυρο", "Cancel"), Look.Normal, DialogResult.Cancel)
         AddButton("OK", Look.Primary, DialogResult.OK)
     End Sub

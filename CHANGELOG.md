@@ -8,3 +8,4 @@
 - Set or shift the date taken; author, copyright, title and description; view, edit, add, delete and export any tag.
 - Remove the location or all metadata, or make clean copies for sharing.
 - Backup before each change, with undo.
+- Updates itself; Settings has a "Check now" button.

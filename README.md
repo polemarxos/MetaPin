@@ -4,10 +4,13 @@
 
 **See and change where and when your photos and videos were taken.** For Windows 10/11 (64-bit). Greek and English. There is also [MetaPin for Android](https://github.com/polemarxos/Android-MetaPin).
 
+**[Download](https://github.com/polemarxos/MetaPin/releases/latest)**: `MetaPin-Setup-x.y.z.exe` (installer) or `MetaPin-win-x64.zip` (portable: unzip and run `MetaPin.exe`). Nothing else to install.
+
 | | |
 |---|---|
-| ![Main window](docs/screenshots/1-main.png) | ![Pin on the map](docs/screenshots/2-pin.png) |
-| ![Locations from a GPX track](docs/screenshots/3-gpx.png) | ![All tags](docs/screenshots/4-tags.png) |
+| ![New location with the pin](docs/screenshots/1-pin.png) | ![Photos on the map](docs/screenshots/2-photos-on-the-map.png) |
+| ![Many files at once](docs/screenshots/3-many-files.png) | ![Locations from a GPX track](docs/screenshots/4-gpx.png) |
+| ![All tags](docs/screenshots/5-tags.png) | ![Shift the dates](docs/screenshots/6-date.png) |
 
 ## Location
 
@@ -44,6 +47,10 @@ The picture or video itself is never compressed again, only the information arou
 | Ctrl+S, Ctrl+Z | save the location, undo the last change |
 | Ctrl+F | search a place |
 | Delete | close the selected files (they stay on the disk) |
+
+## Updates
+
+MetaPin looks for a new version when it starts and asks before installing it. The download is checked against its SHA-256. You can turn this off in Settings, or press **Check now** there.
 
 ## Portable
 
