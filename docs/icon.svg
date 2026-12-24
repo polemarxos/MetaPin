@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 60 452 392">
+<defs><linearGradient id="a" gradientUnits="userSpaceOnUse" x1="70" y1="150" x2="370" y2="400"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#4F46E5"/></linearGradient>
+<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="256" y1="56" x2="256" y2="460"><stop offset="0" stop-color="#FDBA74"/><stop offset="1" stop-color="#F97316"/></linearGradient>
+<clipPath id="c"><rect x="70" y="150" width="300" height="250" rx="48"/></clipPath></defs>
+<rect x="110" y="100" width="300" height="250" rx="48" fill="#C7D2FE" transform="rotate(-9 260 225)"/>
+<rect x="70" y="160" width="300" height="250" rx="48" fill="#000" fill-opacity=".2"/>
+<rect x="70" y="150" width="300" height="250" rx="48" fill="url(#a)"/>
+<g clip-path="url(#c)"><circle cx="140" cy="222" r="26" fill="#fff" fill-opacity=".95"/><path d="M60,410l110,-130 70,80 50,-50 100,100z" fill="#fff" fill-opacity=".9"/></g>
+<g transform="translate(116 -86) translate(256 256) scale(.5) translate(-256 -256)"><path d="M256,56C170,56 104,122 104,206C104,300 214,404 244,452C250,462 262,462 268,452C298,404 408,300 408,206C408,122 342,56 256,56Z" fill="url(#b)" stroke="#fff" stroke-width="26" stroke-linejoin="round"/><circle cx="256" cy="206" r="58" fill="#fff"/></g></svg>
