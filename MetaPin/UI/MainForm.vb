@@ -1035,6 +1035,9 @@ Public Class MainForm
             Return _history
         End Get
     End Property
+    Friend Sub TestFound(places As List(Of FoundPlace))
+        ShowFound(places)
+    End Sub
     Friend Sub TestPin(p As GeoPoint)
         PlacePin(p, False)
     End Sub

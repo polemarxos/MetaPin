@@ -83,8 +83,27 @@ Public Module Tester
                 f.DrawToBitmap(b, New Rectangle(Point.Empty, b.Size))
             End If
             b.Save(Path.Combine(_out, name & ".png"))
+            CheckRows(f, b, name)
         End Using
         CheckLayout(f, name)
+    End Sub
+
+    ''' <summary>Every visible row of a list must have something written in it.</summary>
+    Private Sub CheckRows(f As Form, b As Bitmap, name As String)
+        For Each l In f.Controls.Cast(Of Control).SelectMany(Function(c) c.Controls.OfType(Of RowList)())
+            For i = l.TopIndex To l.Items.Count - 1
+                Dim r = l.GetItemRectangle(i)
+                If r.Bottom > l.ClientSize.Height Then Exit For
+                Dim o = f.PointToClient(l.PointToScreen(r.Location)) + New Size(f.PointToScreen(Point.Empty) - New Size(f.Location))
+                Dim colours = New HashSet(Of Integer)
+                For x = o.X + Dip(4) To o.X + Dip(300)
+                    For y = o.Y + 2 To o.Y + r.Height - 3
+                        If x < b.Width AndAlso y < b.Height Then colours.Add(b.GetPixel(x, y).ToArgb())
+                    Next
+                Next
+                If colours.Count < 3 Then Say(False, $"{name}: row {i} of the list is empty")
+            Next
+        Next
     End Sub
 
     ''' <summary>Finds controls that stick out of their parent, overlap, or have text that does not fit.</summary>
@@ -118,7 +137,7 @@ Public Module Tester
     End Sub
 
     Private Sub Windows(tag As String, work As String)
-        Dim settings As New AppSettings With {.WindowW = Dip(1360), .WindowH = Dip(840), .AutoAltitude = False}
+        Dim settings As New AppSettings With {.WindowW = Dip(1360), .WindowH = Dip(840), .AutoAltitude = False, .CameraOffsetMinutes = 180}
         Using f As New MainForm(settings)
             f.Show()
             Shot(f, tag & "-0-empty", 2500)
@@ -153,6 +172,16 @@ Public Module Tester
             f.UndoLast()
             WaitIdle(f)
             Say(three.Zip(places).All(Function(z) If(z.Item2 Is Nothing, z.Item1.Point Is Nothing, z.Item1.Point IsNot Nothing AndAlso z.Item1.Point.SamePlace(z.Item2))), "undo of three")
+
+            ' a menu, used with the keyboard (not on Wine: its menus stop the program)
+            If Environment.GetEnvironmentVariable("METAPIN_SCREEN") <> "1" Then
+                f.Activate()
+                f.TestFound(New List(Of FoundPlace) From {New FoundPlace With {.Name = "Α", .Detail = "1", .Point = New GeoPoint(38, 22)}, New FoundPlace With {.Name = "Β", .Detail = "2", .Point = New GeoPoint(39.5, 21.5)}})
+                Wait(500)
+                SendKeys.SendWait("{DOWN}{DOWN}{ENTER}")
+                Wait(800)
+                Say(f.TestDetails.Place.Value = "39.500000, 21.500000", "chose from a menu: " & f.TestDetails.Place.Value)
+            End If
 
             f.Size = f.MinimumSize
             Shot(f, tag & "-5-small")

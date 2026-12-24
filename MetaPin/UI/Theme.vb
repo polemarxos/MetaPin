@@ -148,7 +148,8 @@ Public NotInheritable Class Theme
 
 
     Public Shared Sub Text(g As Graphics, t As String, font As Font, r As Rectangle, c As Color, flags As TextFormatFlags)
-        TextRenderer.DrawText(g, t, font, r, c, flags)
+        ' without this flag, text in a buffer for one list row lands outside it
+        TextRenderer.DrawText(g, t, font, r, c, flags Or TextFormatFlags.PreserveGraphicsTranslateTransform)
     End Sub
 
 
